@@ -5,6 +5,39 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-04
+
+### 🚀 Añadido
+- **`revoke_rules_on_delete`**: nuevo atributo opcional por entrada de `sg_config` (`optional(bool)`, default `null`)
+  que se transmite al argumento homónimo de `aws_security_group`
+  - Con el default no se envía ningún valor: se aplica el default del provider (`false`), sin diff en el plan
+
+### 🧪 Tests
+- Nuevo `tests/revoke_rules_on_delete.tftest.hcl`; `tests/compat.tftest.hcl` agrega la corrida `revoke_rules_on_delete_sin_definir_no_se_envia`
+
+### 🔄 Compatibilidad
+- Sin cambios en recursos, nombres, claves de `for_each`, variables existentes ni outputs
+- Un consumidor que no usa el nuevo atributo obtiene el mismo plan
+- Borde: quien ya escribía `revoke_rules_on_delete` en `sg_config` (antes se descartaba en silencio por no estar en el tipo) verá un cambio in-place `false → true` (no recrea el SG)
+
+## [1.0.3] - 2026-12-04
+
+### 🐛 Corregido
+- **Validación de protocolo con `ingress = []`**: la validación de `sg_config` leía `sg.ingress[0]`, por lo que un
+  security group sin reglas de entrada (p. ej. un grupo solo de salida) hacía fallar el plan con "Invalid index".
+  Ahora un grupo sin reglas de entrada no se valida. Para grupos con reglas la validación es idéntica a la anterior
+  (solo la primera regla de entrada)
+
+### 📚 Documentación
+- **README**: sección sobre grupos sin reglas de entrada
+
+### 🧪 Tests
+- Nuevos `tests/compat.tftest.hcl` y `tests/empty_ingress.tftest.hcl` (`terraform test` con `mock_provider`, sin AWS)
+
+### 🔄 Compatibilidad
+- Sin cambios en recursos, nombres, claves de `for_each`, variables ni outputs
+- Se relaja una validación que fallaba por error: toda configuración aceptada en 1.0.2 sigue aceptándose con el mismo plan
+
 ## [1.0.1] - 2024-12-29
 
 ### 📚 Documentación

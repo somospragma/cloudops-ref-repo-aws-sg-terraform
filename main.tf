@@ -10,6 +10,8 @@ resource "aws_security_group" "sg" {
   description = each.value.description
   vpc_id      = each.value.vpc_id
 
+  revoke_rules_on_delete = each.value.revoke_rules_on_delete
+
   tags = merge(
     {
       Name = local.sg_names[each.key]
