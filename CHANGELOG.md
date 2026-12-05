@@ -5,6 +5,13 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - Unreleased
+
+### 🐛 Fixed
+- **Validación de protocolo**: `sg_config` ya no falla con `Invalid index` cuando un security group define `ingress = []` (o `egress = []`). La validación ahora recorre todas las reglas de ingress y egress con `alltrue([...])` en lugar de indexar `ingress[0]`.
+- La validación acepta además `all` y protocolos numéricos 0-255 (p. ej. `"6"`), por lo que no rechaza valores válidos que antes pasaban (egress nunca se validaba).
+- Compatible hacia atrás: sin cambios en direcciones de recursos ni en keys de reglas (`<sg>_ingress_<idx>`, `<sg>_egress_<idx>`).
+
 ## [1.0.1] - 2024-12-29
 
 ### 📚 Documentación

@@ -44,7 +44,7 @@ variable "sg_config" {
     ingress         = list(object({
       from_port       = number                    # Puerto de inicio para el rango
       to_port         = number                    # Puerto final para el rango
-      protocol        = string                    # Protocolo (tcp, udp, icmp, -1 para todos)
+      protocol        = string                    # Protocolo (tcp, udp, icmp, icmpv6, all/-1, o número 0-255)
       cidr_blocks     = list(string)              # Lista de bloques CIDR permitidos
       security_groups = list(string)              # Lista de grupos de seguridad permitidos
       prefix_list_ids = list(string)              # Lista de IDs de prefijos permitidos
@@ -54,7 +54,7 @@ variable "sg_config" {
     egress          = list(object({
       from_port       = number                    # Puerto de inicio para el rango
       to_port         = number                    # Puerto final para el rango
-      protocol        = string                    # Protocolo (tcp, udp, icmp, -1 para todos)
+      protocol        = string                    # Protocolo (tcp, udp, icmp, icmpv6, all/-1, o número 0-255)
       cidr_blocks     = list(string)              # Lista de bloques CIDR permitidos
       prefix_list_ids = list(string)              # Lista de IDs de prefijos permitidos
       security_groups = list(string)              # Lista de grupos de seguridad permitidos
@@ -71,10 +71,14 @@ variable "sg_config" {
   }
   
   validation {
+    # Tolera listas vacias de ingress/egress (alltrue([]) == true)
     condition = alltrue([
-      for sg_key, sg in var.sg_config : 
-      contains(["-1", "tcp", "udp", "icmp", "icmpv6"], lower(sg.ingress[0].protocol))
+      for sg_key, sg in var.sg_config : alltrue([
+        for rule in concat(sg.ingress, sg.egress) :
+        contains(["-1", "all", "tcp", "udp", "icmp", "icmpv6"], lower(rule.protocol)) ||
+        can(regex("^([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$", rule.protocol))
+      ])
     ])
-    error_message = "El protocolo debe ser uno de: '-1', 'tcp', 'udp', 'icmp', 'icmpv6'."
+    error_message = "El protocolo debe ser '-1', 'all', 'tcp', 'udp', 'icmp', 'icmpv6' o un número 0-255."
   }
 }

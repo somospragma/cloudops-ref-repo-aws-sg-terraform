@@ -156,4 +156,30 @@ sg_config = {
       }
     ]
   }
+  # Lambda Security Group - Sin reglas de ingress (solo egress hacia RDS)
+  "lambda" = {
+    service     = "lambda"
+    application = "web"
+    description = "Security group for Lambda functions (egress only)"
+    vpc_id      = "vpc-12345678" # Reemplazar con el ID de tu VPC
+    additional_tags = {
+      application-tier = "app"
+      component        = "lambda"
+    }
+
+    ingress = [] # Permitido: SG sin reglas de ingress
+
+    egress = [
+      {
+        from_port       = 3306
+        to_port         = 3306
+        protocol        = "tcp"
+        cidr_blocks     = ["10.0.0.0/16"]
+        security_groups = []
+        prefix_list_ids = []
+        self            = false
+        description     = "Allow MySQL outbound to RDS"
+      }
+    ]
+  }
 }

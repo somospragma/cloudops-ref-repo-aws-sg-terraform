@@ -214,6 +214,10 @@ sg_config = {
 }
 ```
 
+> **Nota:** `ingress` y `egress` aceptan listas vacías (`ingress = []`), útil para SGs que solo definen egress (p. ej. lambdas que acceden a RDS).
+>
+> **Protocolos válidos:** `-1`, `all`, `tcp`, `udp`, `icmp`, `icmpv6` o un número 0-255 (p. ej. `"6"`), tanto en ingress como en egress.
+
 ### Valores de Salida
 
 | Name | Description |
