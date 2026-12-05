@@ -214,6 +214,11 @@ sg_config = {
 }
 ```
 
+#### Security groups sin reglas de entrada
+
+`ingress = []` es válido (por ejemplo, un grupo solo de salida). La validación del protocolo solo evalúa la primera
+regla de entrada de cada grupo, por lo que un grupo sin reglas de entrada simplemente no se valida.
+
 ### Valores de Salida
 
 | Name | Description |

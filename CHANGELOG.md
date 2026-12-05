@@ -5,6 +5,24 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-04
+
+### 🐛 Corregido
+- **Validación de protocolo con `ingress = []`**: la validación de `sg_config` leía `sg.ingress[0]`, por lo que un
+  security group sin reglas de entrada (p. ej. un grupo solo de salida) hacía fallar el plan con "Invalid index".
+  Ahora un grupo sin reglas de entrada no se valida. Para grupos con reglas la validación es idéntica a la anterior
+  (solo la primera regla de entrada)
+
+### 📚 Documentación
+- **README**: sección sobre grupos sin reglas de entrada
+
+### 🧪 Tests
+- Nuevos `tests/compat.tftest.hcl` y `tests/empty_ingress.tftest.hcl` (`terraform test` con `mock_provider`, sin AWS)
+
+### 🔄 Compatibilidad
+- Sin cambios en recursos, nombres, claves de `for_each`, variables ni outputs
+- Se relaja una validación que fallaba por error: toda configuración aceptada en 1.0.2 sigue aceptándose con el mismo plan
+
 ## [1.0.1] - 2024-12-29
 
 ### 📚 Documentación
