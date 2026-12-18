@@ -72,8 +72,9 @@ variable "sg_config" {
   
   validation {
     condition = alltrue([
-      for sg_key, sg in var.sg_config : 
-      contains(["-1", "tcp", "udp", "icmp", "icmpv6"], lower(sg.ingress[0].protocol))
+      for sg_key, sg in var.sg_config : alltrue([
+        for rule in sg.ingress : contains(["-1", "tcp", "udp", "icmp", "icmpv6"], lower(rule.protocol))
+      ])
     ])
     error_message = "El protocolo debe ser uno de: '-1', 'tcp', 'udp', 'icmp', 'icmpv6'."
   }

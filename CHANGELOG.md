@@ -5,6 +5,10 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-16
+### 🐛 Corrección
+- La validación del protocolo leía solo `ingress[0]`: fallaba con `ingress = []` y no revisaba el resto de las reglas.
+  Ahora valida todas las reglas de ingress. Un SG sin reglas de entrada (SG de identidad, referenciado como origen por otros SG) es válido.
 ## [1.0.1] - 2024-12-29
 
 ### 📚 Documentación
